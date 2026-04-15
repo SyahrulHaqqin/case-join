@@ -1,0 +1,106 @@
+Setting environment for using XAMPP for Windows.
+Revan Oknanda@DESKTOP-ODTGVVT c:\xampp
+# mysql -u root
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 12
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> create database toko_penjualan;
+Query OK, 1 row affected (0.008 sec)
+
+MariaDB [(none)]> use toko_penjualan;
+Database changed
+
+MariaDB [toko_penjualan]> create table tabel_user(
+    -> id_user int (11) primary key,
+    -> nama varchar(50));
+Query OK, 0 rows affected (0.018 sec)
+
+MariaDB [toko_penjualan]> create table tabel_transaksi(
+    -> id_transaksi int(11) primary key,
+    -> id_user int(11) null,
+    -> total int(11));
+Query OK, 0 rows affected (0.017 sec)
+
+MariaDB [toko_penjualan]> insert into tabel_user(id_user,nama)
+    -> values
+    -> ('1','Andi'),
+    -> ('2','Budi'),
+    -> ('3','Cici');
+Query OK, 3 rows affected (0.008 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+MariaDB [toko_penjualan]> insert into tabel_transaksi(id_transaksi,id_user,total)
+    -> values
+    -> ('101','1','50000'),
+    -> ('102','1','75000'),
+    -> ('103','2','100000'),
+    -> ('104','4','30000');
+Query OK, 4 rows affected (0.010 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+MariaDB [toko_penjualan]> select*from tabel_user;
++---------+------+
+| id_user | nama |
++---------+------+
+|       1 | Andi |
+|       2 | Budi |
+|       3 | Cici |
++---------+------+
+3 rows in set (0.001 sec)
+
+MariaDB [toko_penjualan]> select*from tabel_transaksi;
++--------------+---------+--------+
+| id_transaksi | id_user | total  |
++--------------+---------+--------+
+|          101 |       1 |  50000 |
+|          102 |       1 |  75000 |
+|          103 |       2 | 100000 |
+|          104 |       4 |  30000 |
++--------------+---------+--------+
+4 rows in set (0.000 sec)
+
+MariaDB [toko_penjualan]> SELECT tabel_user.nama,tabel_transaksi.total
+    -> from tabel_user
+    -> inner join tabel_transaksi
+    -> on tabel_user.id_user = tabel_transaksi.id_user;
++------+--------+
+| nama | total  |
++------+--------+
+| Andi |  50000 |
+| Andi |  75000 |
+| Budi | 100000 |
++------+--------+
+3 rows in set (0.001 sec)
+
+MariaDB [toko_penjualan]> SELECT tabel_user.nama,tabel_transaksi.total
+    -> from tabel_user
+    -> left join tabel_transaksi
+    -> on tabel_user.id_user = tabel_transaksi.id_user;
++------+--------+
+| nama | total  |
++------+--------+
+| Andi |  50000 |
+| Andi |  75000 |
+| Budi | 100000 |
+| Cici |   NULL |
++------+--------+
+4 rows in set (0.001 sec)
+
+MariaDB [toko_penjualan]> SELECT tabel_user.nama,tabel_transaksi.total
+    -> from tabel_user
+    -> right join tabel_transaksi
+    -> on tabel_user.id_user = tabel_transaksi.id_user;
++------+--------+
+| nama | total  |
++------+--------+
+| Andi |  50000 |
+| Andi |  75000 |
+| Budi | 100000 |
+| NULL |  30000 |
++------+--------+
+4 rows in set (0.001 sec)
